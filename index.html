@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viral Hub</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d1b;color:white;
+ font-family:Arial,sans-serif;
+ padding:18px 14px 35px;
+}
+.app{max-width:430px;margin:auto}
+.header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:12px 4px 22px
+}
+.logo{font-size:23px;font-weight:800;color:#fff}
+.logo span{color:#7567ff}
+.tag{font-size:11px;color:#9ca3af}
+.card{
+ background:#151d30;border:1px solid #293650;
+ border-radius:18px;overflow:hidden;
+}
+.thumb{
+ height:230px;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ background:linear-gradient(135deg,#29205d,#172b4c,#101827);
+ background-size:cover;background-position:center;
+ position:relative;
+}
+.lock{
+ position:absolute;top:12px;right:12px;
+ background:#101827;padding:7px 12px;
+ border-radius:20px;font-size:12px
+}
+.play{font-size:52px;opacity:.9}
+.info{padding:17px}
+h2{font-size:19px;margin:0 0 12px}
+.meta{font-size:12px;color:#a5b1c8;margin-bottom:18px}
+button{
+ width:100%;padding:15px;border:0;border-radius:11px;
+ background:linear-gradient(90deg,#5145ee,#2875ee);
+ color:white;font-size:15px;font-weight:bold;
+ cursor:pointer
+}
+.note{
+ text-align:center;color:#8c9bb5;
+ font-size:12px;line-height:1.6;margin-top:18px
+}
+.footer{text-align:center;color:#63718a;font-size:11px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="header">
+  <div class="logo">VIRAL <span>HUB</span></div>
+  <div class="tag">VIDEO COLLECTION</div>
+ </div>
+
+ <div class="card">
+  <div class="thumb" id="thumbnail">
+   <div class="play">▶</div>
+   <div class="lock">🔒 LOCKED</div>
+  </div>
+  <div class="info">
+   <h2 id="videoTitle">Featured Video 🔥</h2>
+   <div class="meta">👁 Video Collection &nbsp; • &nbsp; 🔒 Locked</div>
+   <button id="unlock">🔓 CONTINUE TO VIDEO</button>
+   <div class="note">
+    Continue to the original Blogger post to view its content.
+   </div>
+  </div>
+ </div>
+
+ <div class="footer">© Viral Hub</div>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const params = new URLSearchParams(location.search);
+const startParam = tg?.initDataUnsafe?.start_param || "";
+
+// Default Blogger destination
+const defaultTarget = "https://ayesha3o.blogspot.com/";
+
+// Optional URL parameters:
+// ?title=Video%20Title&image=IMAGE_URL&target=BLOGGER_POST_URL
+
+const title = params.get("title") || "Featured Video 🔥";
+const image = params.get("image");
+const target = params.get("target") || defaultTarget;
+
+document.getElementById("videoTitle").textContent = title;
+
+if(image){
+ try {
+  const img = new URL(image);
+  if(img.protocol === "https:") {
+   document.getElementById("thumbnail").style.backgroundImage =
+    `url("${img.href}")`;
+   document.querySelector(".play").style.display = "none";
+  }
+ } catch(e) {}
+}
+
+document.getElementById("unlock").addEventListener("click",()=>{
+ try{
+  const url = new URL(target);
+  if(url.protocol !== "https:" ||
+     !url.hostname.endsWith("blogspot.com")){
+    alert("Invalid Blogger destination.");
+    return;
+  }
+  if(tg){
+   tg.openLink(url.href);
+  }else{
+   window.location.href = url.href;
+  }
+ }catch(e){
+  alert("Please check the Blogger link.");
+ }
+});
+</script>
+</body>
+</html>
