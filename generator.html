@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viral Hub Link Generator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:25px 15px;
+ background:#080d1b;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.container{
+ max-width:550px;
+ margin:auto;
+ background:#151d30;
+ border:1px solid #293650;
+ border-radius:18px;
+ padding:25px;
+}
+h1{
+ font-size:27px;
+ text-align:center;
+}
+h1 span{color:#7567ff}
+.subtitle{
+ text-align:center;
+ color:#9ca3af;
+ margin-bottom:30px;
+}
+label{
+ display:block;
+ margin:18px 0 8px;
+ font-size:14px;
+}
+input,textarea{
+ width:100%;
+ padding:14px;
+ border:1px solid #34425e;
+ border-radius:9px;
+ background:#0c1323;
+ color:white;
+ font-size:14px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:18px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(90deg,#5145ee,#2875ee);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+.copy{background:#16834b}
+textarea{
+ margin-top:15px;
+ min-height:110px;
+ resize:vertical;
+}
+#status{
+ text-align:center;
+ font-size:13px;
+ color:#a5b1c8;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>VIRAL <span>HUB</span></h1>
+<div class="subtitle">Automatic Link Generator</div>
+
+<label>Video Title</label>
+<input id="title" placeholder="Enter video title">
+
+<label>Thumbnail URL</label>
+<input id="image" placeholder="Paste thumbnail link">
+
+<label>Blogger Post URL</label>
+<input id="target" placeholder="Paste Blogger post link">
+
+<button onclick="generateLink()">GENERATE TEST LINK</button>
+
+<textarea id="result" readonly
+placeholder="Generated link will appear here"></textarea>
+
+<button class="copy" onclick="copyLink()">COPY LINK</button>
+
+<button onclick="testLink()">OPEN TEST LINK</button>
+
+<p id="status"></p>
+</div>
+
+<script>
+function generateLink(){
+ const title=document.getElementById("title").value.trim();
+ const image=document.getElementById("image").value.trim();
+ const target=document.getElementById("target").value.trim();
+ const status=document.getElementById("status");
+
+ document.getElementById("result").value="";
+
+ if(!title || !image || !target){
+  status.textContent="Please fill in all fields.";
+  return;
+ }
+
+ try{
+  const post=new URL(target);
+  const thumb=new URL(image);
+
+  if(post.protocol!=="https:" ||
+     post.hostname!=="ayesha3o.blogspot.com" ||
+     thumb.protocol!=="https:"){
+   throw new Error("Invalid URL");
+  }
+
+  const params=new URLSearchParams({
+   title:title,
+   image:thumb.href,
+   target:post.href
+  });
+
+  const link=
+   "https://sumaiyacreations.github.io/viralhub-miniapp/?"
+   +params.toString();
+
+  document.getElementById("result").value=link;
+  status.textContent="Test link generated successfully!";
+
+ }catch(e){
+  status.textContent="Please enter valid HTTPS links.";
+ }
+}
+
+async function copyLink(){
+ const result=document.getElementById("result");
+ if(!result.value)return;
+
+ try{
+  await navigator.clipboard.writeText(result.value);
+  document.getElementById("status").textContent="Link copied!";
+ }catch(e){
+  result.select();
+  document.getElementById("status").textContent="Press Ctrl+C to copy.";
+ }
+}
+
+function testLink(){
+ const link=document.getElementById("result").value;
+ if(link)window.open(link,"_blank","noopener,noreferrer");
+}
+</script>
+
+</body>
+</html>
