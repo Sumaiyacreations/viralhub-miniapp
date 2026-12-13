@@ -5,7 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viral Hub</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script src="https://libtl.com/sdk.js"
+data-zone="12483878"
+data-sdk="show_12483878"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -15,7 +21,8 @@ body{
 }
 .app{max-width:430px;margin:auto}
 .header{
- display:flex;align-items:center;justify-content:space-between;
+ display:flex;align-items:center;
+ justify-content:space-between;
  padding:12px 4px 22px
 }
 .logo{font-size:23px;font-weight:800;color:#fff}
@@ -47,32 +54,53 @@ button{
  color:white;font-size:15px;font-weight:bold;
  cursor:pointer
 }
+button:disabled{
+ opacity:.65;
+ cursor:wait;
+}
+button.unlocked{
+ background:linear-gradient(90deg,#16a34a,#059669);
+}
 .note{
  text-align:center;color:#8c9bb5;
  font-size:12px;line-height:1.6;margin-top:18px
 }
-.footer{text-align:center;color:#63718a;font-size:11px;margin-top:30px}
+.footer{
+ text-align:center;color:#63718a;
+ font-size:11px;margin-top:30px
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
  <div class="header">
   <div class="logo">VIRAL <span>HUB</span></div>
   <div class="tag">VIDEO COLLECTION</div>
  </div>
 
  <div class="card">
+
   <div class="thumb" id="thumbnail">
    <div class="play">▶</div>
-   <div class="lock">🔒 LOCKED</div>
+   <div class="lock" id="lockStatus">🔒 LOCKED</div>
   </div>
+
   <div class="info">
+
    <h2 id="videoTitle">Featured Video 🔥</h2>
-   <div class="meta">👁 Video Collection &nbsp; • &nbsp; 🔒 Locked</div>
-   <button id="unlock">🔓 CONTINUE TO VIDEO</button>
-   <div class="note">
-    Continue to the original Blogger post to view its content.
+
+   <div class="meta" id="videoMeta">
+    👁 Video Collection &nbsp; • &nbsp; 🔒 Locked
    </div>
+
+   <button id="unlock">🔓 UNLOCK VIDEO</button>
+
+   <div class="note" id="note">
+    Open a sponsored advertisement to continue.
+   </div>
+
   </div>
  </div>
 
@@ -80,53 +108,110 @@ button{
 </div>
 
 <script>
+
 const tg = window.Telegram?.WebApp;
 tg?.ready();
 tg?.expand();
 
 const params = new URLSearchParams(location.search);
-const startParam = tg?.initDataUnsafe?.start_param || "";
 
-// Default Blogger destination
 const defaultTarget = "https://ayesha3o.blogspot.com/";
-
-// Optional URL parameters:
-// ?title=Video%20Title&image=IMAGE_URL&target=BLOGGER_POST_URL
 
 const title = params.get("title") || "Featured Video 🔥";
 const image = params.get("image");
 const target = params.get("target") || defaultTarget;
 
+const unlockBtn = document.getElementById("unlock");
+const lockStatus = document.getElementById("lockStatus");
+const videoMeta = document.getElementById("videoMeta");
+const note = document.getElementById("note");
+
+let unlocked = false;
+
 document.getElementById("videoTitle").textContent = title;
 
 if(image){
- try {
+ try{
   const img = new URL(image);
-  if(img.protocol === "https:") {
+  if(img.protocol === "https:"){
    document.getElementById("thumbnail").style.backgroundImage =
     `url("${img.href}")`;
    document.querySelector(".play").style.display = "none";
   }
- } catch(e) {}
+ }catch(e){}
 }
 
-document.getElementById("unlock").addEventListener("click",()=>{
+function openVideo(){
  try{
   const url = new URL(target);
+
   if(url.protocol !== "https:" ||
-     !url.hostname.endsWith("blogspot.com")){
-    alert("Invalid Blogger destination.");
-    return;
+     url.hostname !== "ayesha3o.blogspot.com"){
+   alert("Invalid Blogger destination.");
+   return;
   }
-  if(tg){
+
+  if(tg && typeof tg.openLink === "function"){
    tg.openLink(url.href);
   }else{
    window.location.href = url.href;
   }
+
  }catch(e){
   alert("Please check the Blogger link.");
  }
+}
+
+unlockBtn.addEventListener("click", async () => {
+
+ if(unlocked){
+  openVideo();
+  return;
+ }
+
+ unlockBtn.disabled = true;
+ unlockBtn.textContent = "⏳ LOADING AD...";
+ note.textContent = "Please wait while the advertisement opens.";
+
+ try{
+
+  if(typeof window.show_12483878 !== "function"){
+   throw new Error("Ad SDK unavailable");
+  }
+
+  await window.show_12483878('pop');
+
+  unlocked = true;
+
+  lockStatus.textContent = "🔓 UNLOCKED";
+  lockStatus.style.background = "#166534";
+
+  videoMeta.textContent = "👁 Video Collection • 🔓 Unlocked";
+
+  unlockBtn.textContent = "▶ WATCH VIDEO NOW";
+  unlockBtn.classList.add("unlocked");
+
+  note.textContent = "Click Watch Video Now to continue.";
+
+ }catch(e){
+
+  unlocked = false;
+
+  unlockBtn.textContent = "🔄 TRY AGAIN";
+
+  note.textContent =
+   "Advertisement unavailable. Please try again.";
+
+  console.error("Monetag ad error:", e);
+
+ }finally{
+
+  unlockBtn.disabled = false;
+
+ }
+
 });
+
 </script>
 </body>
 </html>
