@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viral Hub Link Generator</title>
+<title>Viral Hub Admin Panel</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -15,147 +16,628 @@ body{
  font-family:Arial,sans-serif;
 }
 .container{
- max-width:550px;
+ max-width:650px;
  margin:auto;
+}
+.panel{
  background:#151d30;
  border:1px solid #293650;
  border-radius:18px;
- padding:25px;
+ padding:24px;
+ margin-bottom:20px;
 }
 h1{
- font-size:27px;
  text-align:center;
+ font-size:30px;
+ margin:0;
 }
 h1 span{color:#7567ff}
 .subtitle{
  text-align:center;
- color:#9ca3af;
- margin-bottom:30px;
+ color:#9caec9;
+ margin-bottom:28px;
 }
+h2{font-size:20px}
 label{
  display:block;
- margin:18px 0 8px;
  font-size:14px;
+ margin:16px 0 8px;
 }
 input,textarea{
  width:100%;
  padding:14px;
- border:1px solid #34425e;
+ background:#0e1525;
+ border:1px solid #35425d;
  border-radius:9px;
- background:#0c1323;
  color:white;
  font-size:14px;
 }
+textarea{
+ min-height:85px;
+ resize:vertical;
+}
 button{
  width:100%;
- padding:15px;
- margin-top:18px;
  border:0;
- border-radius:10px;
+ border-radius:9px;
+ padding:14px;
+ margin-top:12px;
  background:linear-gradient(90deg,#5145ee,#2875ee);
  color:white;
  font-weight:bold;
  cursor:pointer;
 }
-.copy{background:#16834b}
-textarea{
- margin-top:15px;
- min-height:110px;
- resize:vertical;
+button:disabled{
+ opacity:.5;
+ cursor:wait;
 }
-#status{
- text-align:center;
+.green{background:#16834b}
+.red{background:#b91c1c}
+.gray{background:#374151}
+.hidden{display:none!important}
+.status{
  font-size:13px;
- color:#a5b1c8;
+ color:#a8b7d1;
+ margin-top:15px;
+ overflow-wrap:anywhere;
+}
+.video{
+ background:#0e1525;
+ border:1px solid #293650;
+ border-radius:12px;
+ padding:12px;
+ margin-top:15px;
+}
+.video img{
+ width:100%;
+ height:180px;
+ object-fit:contain;
+ background:#080d1b;
+ border-radius:8px;
+}
+.video h3{
+ font-size:17px;
+ overflow-wrap:anywhere;
+}
+.video small{color:#9caec9}
+.actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+.footer{
+ text-align:center;
+ color:#71809c;
+ font-size:12px;
+ padding:15px;
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
+
+<div class="panel">
 <h1>VIRAL <span>HUB</span></h1>
-<div class="subtitle">Automatic Link Generator</div>
+<p class="subtitle">Automatic Short Link Generator</p>
 
-<label>Video Title</label>
-<input id="title" placeholder="Enter video title">
+<div id="loginBox">
 
-<label>Thumbnail URL</label>
-<input id="image" placeholder="Paste thumbnail link">
+<h2>🔐 Admin Login</h2>
 
-<label>Blogger Post URL</label>
-<input id="target" placeholder="Paste Blogger post link">
+<form id="loginForm">
 
-<button onclick="generateLink()">GENERATE TEST LINK</button>
+<label>Email Address</label>
+<input id="email" type="email"
+placeholder="Enter admin email"
+autocomplete="username" required>
 
-<textarea id="result" readonly
-placeholder="Generated link will appear here"></textarea>
+<label>Password</label>
+<input id="password" type="password"
+placeholder="Enter password"
+autocomplete="current-password" required>
 
-<button class="copy" onclick="copyLink()">COPY LINK</button>
+<button id="loginBtn" type="submit">
+LOGIN
+</button>
 
-<button onclick="testLink()">OPEN TEST LINK</button>
+</form>
 
-<p id="status"></p>
 </div>
 
-<script>
-function generateLink(){
- const title=document.getElementById("title").value.trim();
- const image=document.getElementById("image").value.trim();
- const target=document.getElementById("target").value.trim();
- const status=document.getElementById("status");
+<div id="adminBox" class="hidden">
 
- document.getElementById("result").value="";
+<h2 id="formTitle">➕ Add New Video</h2>
 
- if(!title || !image || !target){
-  status.textContent="Please fill in all fields.";
+<form id="videoForm">
+
+<label>Video Title</label>
+<input id="title" placeholder="Enter video title" required>
+
+<label>Thumbnail URL</label>
+<input id="image" type="url"
+placeholder="Paste thumbnail link" required>
+
+<label>Blogger Post URL</label>
+<input id="target" type="url"
+placeholder="Paste Blogger post link" required>
+
+<button id="saveBtn" type="submit">
+GENERATE SHORT LINK
+</button>
+
+</form>
+
+<button id="cancelEdit" class="gray hidden">
+CANCEL EDIT
+</button>
+
+<div id="resultBox" class="hidden">
+
+<label>Telegram Mini App Link</label>
+<textarea id="telegramLink" readonly></textarea>
+
+<button id="copyTelegram" class="green">
+COPY TELEGRAM LINK
+</button>
+
+<label>Browser Test Link</label>
+<textarea id="testLink" readonly></textarea>
+
+<button id="copyTest" class="green">
+COPY TEST LINK
+</button>
+
+<button id="openTest">
+OPEN TEST LINK
+</button>
+
+</div>
+
+<button id="logout" class="red">
+LOGOUT
+</button>
+
+</div>
+
+<p id="status" class="status" role="status"></p>
+
+</div>
+
+<div id="listBox" class="panel hidden">
+
+<h2>📁 Saved Videos</h2>
+
+<p id="total">Total Videos: 0</p>
+
+<input id="search"
+placeholder="Search videos...">
+
+<button id="refresh" class="gray">
+REFRESH VIDEO LIST
+</button>
+
+<div id="videoList"></div>
+
+</div>
+
+<div class="footer">
+© Viral Hub Admin Panel
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ addDoc,
+ getDocs,
+ doc,
+ updateDoc,
+ deleteDoc,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDg0cV5t9-ZDDtHl8sdZu0m1Meu-6T3eNc",
+ authDomain: "viralhub-miniapp.firebaseapp.com",
+ projectId: "viralhub-miniapp",
+ storageBucket: "viralhub-miniapp.firebasestorage.app",
+ messagingSenderId: "405303153481",
+ appId: "1:405303153481:web:51c63f926a00d6a45dc098"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const ADMIN_UID =
+"9xPnDPbS3tPZoPzFGTpTzLfLCNH3";
+
+const BOT_LINK =
+"https://t.me/ViralhubHD_bot";
+
+const WEB_LINK =
+"https://sumaiyacreations.github.io/viralhub-miniapp/";
+
+const $ = id => document.getElementById(id);
+
+let editingId = null;
+let videos = [];
+
+function status(message){
+ $("status").textContent = message;
+}
+
+function isAdmin(){
+ return auth.currentUser?.uid === ADMIN_UID;
+}
+
+function show(id, visible){
+ $(id).classList.toggle("hidden", !visible);
+}
+
+function telegramURL(id){
+ return BOT_LINK + "?startapp=" + encodeURIComponent(id);
+}
+
+function testURL(id){
+ return WEB_LINK + "?id=" + encodeURIComponent(id);
+}
+
+function validImage(value){
+ try{
+  return new URL(value).protocol === "https:";
+ }catch{
+  return false;
+ }
+}
+
+function validTarget(value){
+ try{
+  const url = new URL(value);
+  return url.protocol === "https:" &&
+  url.hostname === "ayesha3o.blogspot.com";
+ }catch{
+  return false;
+ }
+}
+
+$("loginForm").addEventListener("submit", async e => {
+ e.preventDefault();
+
+ $("loginBtn").disabled = true;
+ status("Logging in...");
+
+ try{
+
+  const result = await signInWithEmailAndPassword(
+   auth,
+   $("email").value.trim(),
+   $("password").value
+  );
+
+  $("password").value = "";
+
+  if(result.user.uid !== ADMIN_UID){
+   await signOut(auth);
+   status("Access denied. Admin only.");
+   return;
+  }
+
+  status("Login successful.");
+
+ }catch(error){
+  status("Login failed: " + error.code);
+ }finally{
+  $("loginBtn").disabled = false;
+ }
+});
+
+onAuthStateChanged(auth, async user => {
+
+ const allowed = user?.uid === ADMIN_UID;
+
+ show("loginBox", !allowed);
+ show("adminBox", allowed);
+ show("listBox", allowed);
+
+ if(allowed){
+  await loadVideos();
+ }else{
+  videos = [];
+  $("videoList").replaceChildren();
+  resetForm();
+  show("resultBox", false);
+
+  if(user){
+   await signOut(auth);
+   status("Access denied.");
+  }
+ }
+});
+
+$("logout").onclick = async () => {
+ await signOut(auth);
+ status("Logged out.");
+};
+
+$("videoForm").addEventListener("submit", async e => {
+
+ e.preventDefault();
+
+ if(!isAdmin()){
+  status("Admin login required.");
+  return;
+ }
+
+ const title = $("title").value.trim();
+ const image = $("image").value.trim();
+ const target = $("target").value.trim();
+
+ if(!title || !validImage(image) || !validTarget(target)){
+  status("Enter a valid title, HTTPS thumbnail and Blogger URL.");
+  return;
+ }
+
+ $("saveBtn").disabled = true;
+ status("Saving video...");
+
+ try{
+
+  let id;
+
+  if(editingId){
+
+   id = editingId;
+
+   await updateDoc(doc(db,"videos",id),{
+    title,
+    image,
+    target,
+    updatedAt:serverTimestamp()
+   });
+
+  }else{
+
+   const result = await addDoc(collection(db,"videos"),{
+    title,
+    image,
+    target,
+    createdAt:serverTimestamp()
+   });
+
+   id = result.id;
+  }
+
+  $("telegramLink").value = telegramURL(id);
+  $("testLink").value = testURL(id);
+
+  show("resultBox", true);
+
+  resetForm();
+
+  status("Video saved successfully!");
+
+  await loadVideos();
+
+ }catch(error){
+  status("Save failed: " + error.code);
+ }finally{
+  $("saveBtn").disabled = false;
+ }
+});
+
+function resetForm(){
+
+ editingId = null;
+
+ $("videoForm").reset();
+
+ $("formTitle").textContent = "➕ Add New Video";
+
+ $("saveBtn").textContent = "GENERATE SHORT LINK";
+
+ show("cancelEdit", false);
+}
+
+$("cancelEdit").onclick = resetForm;
+
+async function copyLink(value){
+
+ try{
+  await navigator.clipboard.writeText(value);
+  status("Link copied successfully!");
+ }catch{
+  status("Copy unavailable. Select and copy the link manually.");
+ }
+}
+
+$("copyTelegram").onclick = () =>
+ copyLink($("telegramLink").value);
+
+$("copyTest").onclick = () =>
+ copyLink($("testLink").value);
+
+$("openTest").onclick = () => {
+ window.open($("testLink").value,"_blank","noopener,noreferrer");
+};
+
+async function loadVideos(){
+
+ if(!isAdmin()) return;
+
+ try{
+
+  const snapshot = await getDocs(collection(db,"videos"));
+
+  videos = snapshot.docs.map(item => ({
+   ...item.data(),
+   id:item.id
+  }));
+
+  videos.sort((a,b) =>
+   (b.createdAt?.seconds || 0) -
+   (a.createdAt?.seconds || 0)
+  );
+
+  $("total").textContent = "Total Videos: " + videos.length;
+
+  renderVideos();
+
+ }catch(error){
+  status("Video list error: " + error.code);
+ }
+}
+
+function makeButton(text, className, action){
+
+ const button = document.createElement("button");
+
+ button.textContent = text;
+ button.className = className;
+ button.onclick = action;
+
+ return button;
+}
+
+function renderVideos(){
+
+ const keyword = $("search").value.toLowerCase();
+
+ const filtered = videos.filter(video =>
+  String(video.title || "").toLowerCase().includes(keyword)
+ );
+
+ $("videoList").replaceChildren();
+
+ for(const video of filtered){
+
+  const card = document.createElement("div");
+  card.className = "video";
+
+  if(validImage(video.image)){
+
+   const img = document.createElement("img");
+
+   img.src = video.image;
+   img.alt = "Video thumbnail";
+   img.loading = "lazy";
+
+   card.appendChild(img);
+  }
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = video.title;
+
+  const info = document.createElement("small");
+
+  info.textContent = "Video ID: " + video.id;
+
+  const link = document.createElement("textarea");
+
+  link.readOnly = true;
+  link.value = telegramURL(video.id);
+
+  const actions = document.createElement("div");
+
+  actions.className = "actions";
+
+  actions.append(
+
+   makeButton("COPY LINK","green",() =>
+    copyLink(telegramURL(video.id))
+   ),
+
+   makeButton("TEST VIDEO","",() =>
+    window.open(testURL(video.id),"_blank","noopener,noreferrer")
+   ),
+
+   makeButton("EDIT","gray",() =>
+    editVideo(video)
+   ),
+
+   makeButton("DELETE","red",() =>
+    removeVideo(video)
+   )
+
+  );
+
+  card.append(heading,info,link,actions);
+
+  $("videoList").appendChild(card);
+ }
+
+ if(!filtered.length){
+  $("videoList").textContent = "No videos found.";
+ }
+}
+
+function editVideo(video){
+
+ editingId = video.id;
+
+ $("title").value = video.title;
+ $("image").value = video.image;
+ $("target").value = video.target;
+
+ $("formTitle").textContent = "✏️ Edit Video";
+
+ $("saveBtn").textContent = "SAVE CHANGES";
+
+ show("cancelEdit",true);
+ show("resultBox",false);
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function removeVideo(video){
+
+ if(!isAdmin()) return;
+
+ if(!confirm("Delete this video? Its old link will stop working.")){
   return;
  }
 
  try{
-  const post=new URL(target);
-  const thumb=new URL(image);
 
-  if(post.protocol!=="https:" ||
-     post.hostname!=="ayesha3o.blogspot.com" ||
-     thumb.protocol!=="https:"){
-   throw new Error("Invalid URL");
+  await deleteDoc(doc(db,"videos",video.id));
+
+  if(editingId === video.id){
+   resetForm();
   }
 
-  const params=new URLSearchParams({
-   title:title,
-   image:thumb.href,
-   target:post.href
-  });
+  show("resultBox",false);
 
-  const link=
-   "https://sumaiyacreations.github.io/viralhub-miniapp/?"
-   +params.toString();
+  status("Video deleted.");
 
-  document.getElementById("result").value=link;
-  status.textContent="Test link generated successfully!";
+  await loadVideos();
 
- }catch(e){
-  status.textContent="Please enter valid HTTPS links.";
+ }catch(error){
+  status("Delete failed: " + error.code);
  }
 }
 
-async function copyLink(){
- const result=document.getElementById("result");
- if(!result.value)return;
+$("search").addEventListener("input",renderVideos);
 
- try{
-  await navigator.clipboard.writeText(result.value);
-  document.getElementById("status").textContent="Link copied!";
- }catch(e){
-  result.select();
-  document.getElementById("status").textContent="Press Ctrl+C to copy.";
- }
-}
+$("refresh").onclick = loadVideos;
 
-function testLink(){
- const link=document.getElementById("result").value;
- if(link)window.open(link,"_blank","noopener,noreferrer");
-}
 </script>
 
 </body>
