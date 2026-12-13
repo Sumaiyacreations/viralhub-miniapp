@@ -15,44 +15,82 @@ data-sdk="show_12483878"></script>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080d1b;color:white;
+ margin:0;
+ background:#080d1b;
+ color:white;
  font-family:Arial,sans-serif;
  padding:18px 14px 35px;
 }
-.app{max-width:430px;margin:auto}
-.header{
- display:flex;align-items:center;
- justify-content:space-between;
- padding:12px 4px 22px
+.app{
+ max-width:430px;
+ margin:auto;
 }
-.logo{font-size:23px;font-weight:800;color:#fff}
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px 4px 22px;
+}
+.logo{
+ font-size:23px;
+ font-weight:800;
+ color:#fff;
+}
 .logo span{color:#7567ff}
-.tag{font-size:11px;color:#9ca3af}
+.tag{
+ font-size:11px;
+ color:#9ca3af;
+}
 .card{
- background:#151d30;border:1px solid #293650;
- border-radius:18px;overflow:hidden;
+ background:#151d30;
+ border:1px solid #293650;
+ border-radius:18px;
+ overflow:hidden;
 }
 .thumb{
- height:230px;display:flex;align-items:center;
- justify-content:center;text-align:center;
+ height:230px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
  background:linear-gradient(135deg,#29205d,#172b4c,#101827);
- background-size:cover;background-position:center;
+ background-size:cover;
+ background-position:center;
  position:relative;
 }
 .lock{
- position:absolute;top:12px;right:12px;
- background:#101827;padding:7px 12px;
- border-radius:20px;font-size:12px
+ position:absolute;
+ top:12px;
+ right:12px;
+ background:#101827;
+ padding:7px 12px;
+ border-radius:20px;
+ font-size:12px;
 }
-.play{font-size:52px;opacity:.9}
+.play{
+ font-size:52px;
+ opacity:.9;
+}
 .info{padding:17px}
-h2{font-size:19px;margin:0 0 12px}
-.meta{font-size:12px;color:#a5b1c8;margin-bottom:18px}
+h2{
+ font-size:19px;
+ margin:0 0 12px;
+}
+.meta{
+ font-size:12px;
+ color:#a5b1c8;
+ margin-bottom:18px;
+}
 button{
- width:100%;padding:15px;border:0;border-radius:11px;
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:11px;
  background:linear-gradient(90deg,#5145ee,#2875ee);
- color:white;font-size:15px;font-weight:bold;
- cursor:pointer
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
 }
 button:disabled{
  opacity:.65;
@@ -62,17 +100,23 @@ button.unlocked{
  background:linear-gradient(90deg,#16a34a,#059669);
 }
 .note{
- text-align:center;color:#8c9bb5;
- font-size:12px;line-height:1.6;margin-top:18px
+ text-align:center;
+ color:#8c9bb5;
+ font-size:12px;
+ line-height:1.6;
+ margin-top:18px;
 }
 .footer{
- text-align:center;color:#63718a;
- font-size:11px;margin-top:30px
+ text-align:center;
+ color:#63718a;
+ font-size:11px;
+ margin-top:30px;
 }
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
  <div class="header">
@@ -89,120 +133,291 @@ button.unlocked{
 
   <div class="info">
 
-   <h2 id="videoTitle">Featured Video 🔥</h2>
+   <h2 id="videoTitle">Loading Video...</h2>
 
    <div class="meta" id="videoMeta">
-    👁 Video Collection &nbsp; • &nbsp; 🔒 Locked
+    👁 Video Collection • 🔒 Locked
    </div>
 
-   <button id="unlock">🔓 UNLOCK VIDEO</button>
+   <button id="unlock" disabled>
+    ⏳ LOADING...
+   </button>
 
    <div class="note" id="note">
-    Open a sponsored advertisement to continue.
+    Please wait...
    </div>
 
   </div>
  </div>
 
  <div class="footer">© Viral Hub</div>
+
 </div>
 
-<script>
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import { getFirestore, doc, getDoc } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// Firebase Configuration
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDg0cV5t9-ZDDtHl8sdZu0m1Meu-6T3eNc",
+ authDomain: "viralhub-miniapp.firebaseapp.com",
+ projectId: "viralhub-miniapp",
+ storageBucket: "viralhub-miniapp.firebasestorage.app",
+ messagingSenderId: "405303153481",
+ appId: "1:405303153481:web:51c63f926a00d6a45dc098"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Telegram Mini App
 
 const tg = window.Telegram?.WebApp;
+
 tg?.ready();
 tg?.expand();
 
+// URL Parameters
+
 const params = new URLSearchParams(location.search);
 
-const defaultTarget = "https://ayesha3o.blogspot.com/";
+const videoId =
+ tg?.initDataUnsafe?.start_param ||
+ params.get("tgWebAppStartParam") ||
+ params.get("id") ||
+ "";
 
-const title = params.get("title") || "Featured Video 🔥";
-const image = params.get("image");
-const target = params.get("target") || defaultTarget;
+const defaultTarget =
+ "https://ayesha3o.blogspot.com/";
 
-const unlockBtn = document.getElementById("unlock");
-const lockStatus = document.getElementById("lockStatus");
-const videoMeta = document.getElementById("videoMeta");
-const note = document.getElementById("note");
+let title =
+ params.get("title") || "Featured Video 🔥";
+
+let image =
+ params.get("image") || "";
+
+let target =
+ params.get("target") || defaultTarget;
 
 let unlocked = false;
 
-document.getElementById("videoTitle").textContent = title;
+// Elements
 
-if(image){
+const unlockBtn =
+ document.getElementById("unlock");
+
+const lockStatus =
+ document.getElementById("lockStatus");
+
+const videoMeta =
+ document.getElementById("videoMeta");
+
+const note =
+ document.getElementById("note");
+
+const videoTitle =
+ document.getElementById("videoTitle");
+
+const thumbnail =
+ document.getElementById("thumbnail");
+
+// Validate destination
+
+function validTarget(value){
+
  try{
-  const img = new URL(image);
-  if(img.protocol === "https:"){
-   document.getElementById("thumbnail").style.backgroundImage =
-    `url("${img.href}")`;
-   document.querySelector(".play").style.display = "none";
-  }
- }catch(e){}
+
+  const url = new URL(value);
+
+  return url.protocol === "https:" &&
+         url.hostname === "ayesha3o.blogspot.com";
+
+ }catch(error){
+
+  return false;
+
+ }
+
 }
+
+// Load Video From Firebase
+
+async function loadVideo(){
+
+ try{
+
+  if(videoId){
+
+   if(!/^[a-zA-Z0-9_-]{1,128}$/.test(videoId)){
+    throw new Error("Invalid video ID");
+   }
+
+   const videoRef =
+    doc(db, "videos", videoId);
+
+   const snapshot =
+    await getDoc(videoRef);
+
+   if(!snapshot.exists()){
+    throw new Error("Video not found");
+   }
+
+   const data = snapshot.data();
+
+   title = data.title || "Featured Video 🔥";
+   image = data.image || "";
+   target = data.target || "";
+
+  }
+
+  if(!validTarget(target)){
+   throw new Error("Invalid Blogger destination");
+  }
+
+  videoTitle.textContent = title;
+
+  if(image){
+
+   try{
+
+    const img = new URL(image);
+
+    if(img.protocol === "https:"){
+
+     const preview = new Image();
+
+     preview.onload = () => {
+      thumbnail.style.backgroundImage =
+       `url("${img.href}")`;
+     };
+
+     preview.src = img.href;
+
+    }
+
+   }catch(error){
+
+    console.error("Thumbnail error:", error);
+
+   }
+
+  }
+
+  unlockBtn.disabled = false;
+
+  unlockBtn.textContent =
+   "🔓 UNLOCK VIDEO";
+
+  note.textContent =
+   "Open a sponsored advertisement to continue.";
+
+ }catch(error){
+
+  videoTitle.textContent =
+   "Video unavailable";
+
+  unlockBtn.textContent =
+   "VIDEO NOT FOUND";
+
+  unlockBtn.disabled = true;
+
+  note.textContent =
+   "Please check the video link and try again.";
+
+  console.error("Firebase error:", error);
+
+ }
+
+}
+
+// Open Blogger Post
 
 function openVideo(){
- try{
-  const url = new URL(target);
 
-  if(url.protocol !== "https:" ||
-     url.hostname !== "ayesha3o.blogspot.com"){
-   alert("Invalid Blogger destination.");
-   return;
-  }
+ if(!validTarget(target)){
 
-  if(tg && typeof tg.openLink === "function"){
-   tg.openLink(url.href);
-  }else{
-   window.location.href = url.href;
-  }
+  alert("Invalid Blogger destination.");
+  return;
 
- }catch(e){
-  alert("Please check the Blogger link.");
  }
+
+ if(tg && typeof tg.openLink === "function"){
+
+  tg.openLink(target);
+
+ }else{
+
+  window.location.href = target;
+
+ }
+
 }
+
+// Advertisement and Unlock
 
 unlockBtn.addEventListener("click", async () => {
 
  if(unlocked){
+
   openVideo();
   return;
+
  }
 
  unlockBtn.disabled = true;
- unlockBtn.textContent = "⏳ LOADING AD...";
- note.textContent = "Please wait while the advertisement opens.";
+
+ unlockBtn.textContent =
+  "⏳ LOADING AD...";
+
+ note.textContent =
+  "Please wait while the advertisement opens.";
 
  try{
 
   if(typeof window.show_12483878 !== "function"){
+
    throw new Error("Ad SDK unavailable");
+
   }
 
-  await window.show_12483878('pop');
+  await window.show_12483878("pop");
 
   unlocked = true;
 
-  lockStatus.textContent = "🔓 UNLOCKED";
-  lockStatus.style.background = "#166534";
+  lockStatus.textContent =
+   "🔓 UNLOCKED";
 
-  videoMeta.textContent = "👁 Video Collection • 🔓 Unlocked";
+  lockStatus.style.background =
+   "#166534";
 
-  unlockBtn.textContent = "▶ WATCH VIDEO NOW";
+  videoMeta.textContent =
+   "👁 Video Collection • 🔓 Unlocked";
+
+  unlockBtn.textContent =
+   "▶ WATCH VIDEO NOW";
+
   unlockBtn.classList.add("unlocked");
 
-  note.textContent = "Click Watch Video Now to continue.";
+  note.textContent =
+   "Click Watch Video Now to continue.";
 
- }catch(e){
+ }catch(error){
 
   unlocked = false;
 
-  unlockBtn.textContent = "🔄 TRY AGAIN";
+  unlockBtn.textContent =
+   "🔄 TRY AGAIN";
 
   note.textContent =
    "Advertisement unavailable. Please try again.";
 
-  console.error("Monetag ad error:", e);
+  console.error("Monetag error:", error);
 
  }finally{
 
@@ -212,6 +427,11 @@ unlockBtn.addEventListener("click", async () => {
 
 });
 
+// Start App
+
+loadVideo();
+
 </script>
+
 </body>
 </html>
