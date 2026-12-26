@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="bn"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>ViralHub · ভিডিও দেখুন</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Inter,"Segoe UI",system-ui,"Noto Sans Bengali",sans-serif;--violet:#6946e9;--line:#e3e4ee;--ink:#1b1c31;--sub:#64687d;color:var(--ink);background:#f6f7fc;font-synthesis:none}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+body{font-size:1rem;line-height:1.6}
+button,input,textarea{font:inherit;color:inherit}
+button,a.link{text-decoration:none;cursor:pointer;min-height:44px;padding:10px 17px;font-weight:600;border-radius:12px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;line-height:1.5;gap:9px;transition:background .15s,box-shadow .15s}
+button{background:none}
+button:disabled{cursor:wait;opacity:.7}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a490ff;outline-offset:3px}
+.primary{background:var(--violet);color:white;min-height:52px;box-shadow:0 4px 10px #6339cb25;font-size:1.06rem;width:100%}
+.primary:hover:not(:disabled){background:#5736cc}
+.outline{background:#fff;border-color:var(--line)}
+.outline:hover{background:#f7f6ff}
+.plain{color:#5c40c9;padding:6px 10px}
+.plain:hover{background:#f2effe}
+.i{width:1.27em;height:1.27em;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Segoe UI",Arial,sans-serif;font-weight:750;letter-spacing:-1.15px;font-size:1.47rem;line-height:1.2}
+.brand svg{width:39px;height:39px}
+.brand b{color:var(--violet)}
+.poster{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#302653;isolation:isolate}
+.poster>svg,.poster>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.poster>img{background:#171633}
+.poster .film{position:absolute;inset:0;background:linear-gradient(180deg,#10072b22,transparent 50%,#100d2b33)}
+.badge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:.85rem;font-weight:550;line-height:1.4;background:#120f2cbf;backdrop-filter:blur(13px);padding:6px 11px;border-radius:24px}
+.badge .i{width:15px;height:15px}
+.seal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#1713307a;box-shadow:0 3px 18px #130d472b,inset 0 0 15px #ffffff1a;backdrop-filter:blur(9px);color:white;border:1px solid #ffffff80}
+.seal .i{width:29px;height:29px}
+.seal.ok{background:#146c52db}
+.name{font-size:1.38rem;line-height:1.42;margin:20px 0 7px;overflow-wrap:anywhere;letter-spacing:-.35px}
+.hint{font-size:1rem;color:var(--sub);line-height:1.65}
+.playBtn{margin-top:20px;border-radius:12px;background:#202239;color:white;width:100%;min-height:50px;font-size:1.04rem}
+.playBtn:not(:disabled):hover{background:#30334e}
+.playBtn.ready{background:#146c52}
+.warn{color:#b02c40;font-weight:500}
+.note{display:flex;align-items:center;justify-content:center;gap:7px;color:#6a6b7d;margin-top:14px;font-size:.88rem}
+.note .i{width:17px;height:17px}
+@media(max-width:480px){.seal{width:54px;height:54px}.seal .i{width:24px;height:24px}.name{font-size:1.25rem}}
+
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(18px,env(safe-area-inset-top),var(--tg-content-safe-area-inset-top,0px)) 14px max(18px,env(safe-area-inset-bottom),var(--tg-content-safe-area-inset-bottom,0px))}
+main{width:min(100%,480px)}
+.brand{justify-content:center;margin:0 auto 23px}
+article{border:1px solid var(--line);border-radius:22px;padding:clamp(15px,4vw,24px);background:#fff;box-shadow:0 10px 30px #2822460a}
+video{display:block;width:100%;max-height:62vh;background:#0e1126;border-radius:14px;min-height:170px}
+small{display:block;text-align:center;margin:20px auto;color:var(--sub);font-size:.9rem}
+#detail{margin-top:14px;overflow-wrap:anywhere}
+#open{margin-top:18px}
+#playBtn:not(.ready){background:var(--violet)}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+</head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="i-plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3.1 10.3c4.9-2.2 10.8-4.6 16.1-6.6 2.5-.9 3.2-.3 2.8 2l-2.8 13.7c-.4 1.8-1.5 2-3.1 1l-6-4.5c-.8-.6-.7-1.1.1-1.8l7.1-6.4c.4-.5.1-.6-.4-.3l-9.1 5.8c-.6.4-1.1.5-2 .2L3 12.5c-1.9-.6-1.8-1.4.1-2.2Z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14.5" height="14" rx="3"/><path d="m16.5 10 5.5-3v10l-5.5-3Z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5zM13 2v7h7"/><path fill="currentColor" stroke="none" d="M9.5 11.7v6.6l5.7-3.3z"/></symbol><symbol id="i-blog" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="currentColor" stroke="none"/><path d="M7 15V6.8H12c1.9 0 3 1.1 3 3 0 1 .9 1.5 2 1.5v3.3a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-2.6Z" stroke="#fff" fill="#fff"/><path d="M10 10h2m-2 4h4" stroke="currentColor"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="12" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="12" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 8.5-2M12 15v2"/></symbol><symbol id="i-ad" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor" stroke-width="1"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13.8 4-4m-3.5-3.5L13 4a5 5 0 0 1 7 7l-2.4 2.4M13.5 17.7 11 20a5 5 0 0 1-7-7l2.4-2.4"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.7" cy="8.7" r="1.5"/><path d="m20.5 14.5-4.8-4.4-10 10"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="m9.5 3 .5-1h4l.8 2.6 2 .9 2.5-.9 2 3.6-1.9 2.1v3.4l1.9 2.1-2 3.6-2.5-.9-2 .9L14 22h-4l-.8-2.6-2-.9-2.5.9-2-3.6 1.9-2.1v-3.4L2.7 8.2l2-3.6 2.5.9 2-.9Z"/><circle cx="12" cy="12" r="3.3"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.5 5V4a1 1 0 0 0-1-1H6a3 3 0 0 0-3 3v8.5a1 1 0 0 0 1 1h1"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11l-4-4m4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-again" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 .9 7"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></symbol></defs></svg>
+<main>
+<div class="brand"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M6 8a6 6 0 0 1 9-5l22 13a5.8 5.8 0 0 1 0 10L15 39a6 6 0 0 1-9-5Z" fill="#6741df"/><path d="M6 8a6 6 0 0 1 9-5l22 13a5.8 5.8 0 0 1 2.4 7.6L23 20 6.6 32Z" fill="#845fff"/><path d="M6 9v25a6 6 0 0 0 9 5l14-8-14-9Z" fill="#4b28c5"/><path d="M16 13v16l13-8Z" fill="white"/></svg><span>Viral<b>Hub</b></span></div>
+<article>
+<div class="poster" id="poster"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 495" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="evening" x2="0" y2="1"><stop stop-color="#272260"/><stop offset=".27" stop-color="#6552ad"/><stop offset=".5" stop-color="#c27ece"/><stop offset=".75" stop-color="#ff9c9a"/><stop offset="1" stop-color="#ffd995"/></linearGradient>
+ <linearGradient id="reflections" x2="0" y2="1"><stop stop-color="#ffcc9c"/><stop offset=".3" stop-color="#ba80b1"/><stop offset=".6" stop-color="#695691"/><stop offset="1" stop-color="#292953"/></linearGradient>
+ <linearGradient id="ridges" x2="0" y2="1"><stop stop-color="#4a3577"/><stop offset="1" stop-color="#886498"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffbd8"/><stop offset="1" stop-color="#ffdb97"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#fff3be" stop-opacity=".6"/><stop offset="1" stop-color="#ff9576" stop-opacity="0"/></radialGradient>
+ <path id="fir" d="M-1 0v-9l-17 2 9-6-7 1 9-9-8 1 9-10-6 1 8-10-5 1 6-10-4 1 5-10-3 1 5-19 4 18-2 1 5 10-4-1 6 9-5-1 8 11-6-1 9 10-9-1 10 11-7-2 9 6L1-9v9z"/>
+ <path id="bird" d="M-11-3Q-3-2 0 2Q3-3 11-4Q4-1 0 5Q-5 0-11-3Z"/>
+ <g id="grove"><use href="#fir" transform="translate(0 3) scale(.54)"/><use href="#fir" transform="translate(14) scale(.81)"/><use href="#fir" transform="translate(30 2) scale(.44)"/><use href="#fir" transform="translate(45) scale(.69)"/><use href="#fir" transform="translate(57 4) scale(.46)"/></g>
+</defs>
+<path fill="url(#evening)" d="M0 0h880v329H0z"/><circle fill="url(#light)" cx="612" cy="231" r="225"/>
+<g fill="#fff5da" opacity=".82"><circle cx="0" cy="112" r="1.0"/><circle cx="344" cy="27" r="0.6"/><circle cx="351" cy="98" r="1.2"/><circle cx="589" cy="88" r="1.0"/><circle cx="334" cy="121" r="1.2"/><circle cx="13" cy="36" r="0.9"/><circle cx="488" cy="65" r="0.8"/><circle cx="22" cy="6" r="0.9"/><circle cx="136" cy="138" r="1.2"/><circle cx="308" cy="34" r="1.3"/><circle cx="375" cy="138" r="0.9"/><circle cx="370" cy="85" r="1.3"/><circle cx="233" cy="91" r="1.0"/><circle cx="556" cy="95" r="0.5"/><circle cx="753" cy="67" r="0.7"/><circle cx="622" cy="34" r="0.6"/><circle cx="799" cy="41" r="0.5"/><circle cx="321" cy="20" r="0.4"/><circle cx="284" cy="78" r="1.3"/><circle cx="687" cy="58" r="0.5"/><circle cx="121" cy="115" r="0.8"/><circle cx="238" cy="50" r="0.6"/><circle cx="505" cy="99" r="0.8"/><circle cx="670" cy="85" r="1.1"/><circle cx="115" cy="96" r="0.4"/><circle cx="604" cy="156" r="1.1"/><circle cx="737" cy="44" r="0.7"/><circle cx="346" cy="128" r="0.5"/><circle cx="247" cy="17" r="1.0"/><circle cx="876" cy="154" r="0.8"/><circle cx="786" cy="98" r="1.4"/><circle cx="156" cy="23" r="0.6"/><circle cx="14" cy="145" r="1.3"/><circle cx="163" cy="64" r="1.4"/><circle cx="570" cy="15" r="1.4"/><circle cx="136" cy="146" r="1.2"/><circle cx="226" cy="67" r="1.2"/><circle cx="143" cy="45" r="0.9"/><circle cx="763" cy="149" r="0.6"/><circle cx="748" cy="71" r="1.2"/><circle cx="564" cy="1" r="0.6"/><circle cx="113" cy="59" r="0.6"/><circle cx="733" cy="37" r="0.7"/><circle cx="171" cy="37" r="0.7"/><circle cx="587" cy="118" r="1.2"/><circle cx="681" cy="77" r="1.0"/><circle cx="833" cy="20" r="0.5"/><circle cx="639" cy="57" r="1.1"/><circle cx="131" cy="134" r="0.7"/><circle cx="713" cy="136" r="1.5"/><circle cx="586" cy="3" r="0.9"/><circle cx="165" cy="45" r="0.5"/><circle cx="407" cy="34" r="1.2"/><circle cx="842" cy="101" r="0.8"/><circle cx="752" cy="58" r="0.9"/><circle cx="867" cy="119" r="0.7"/><circle cx="283" cy="146" r="1.2"/><circle cx="148" cy="111" r="0.7"/><circle cx="549" cy="100" r="1.5"/><circle cx="784" cy="149" r="0.7"/><circle cx="727" cy="11" r="0.7"/><circle cx="454" cy="37" r="1.5"/><circle cx="580" cy="56" r="1.3"/><circle cx="795" cy="5" r="1.3"/><circle cx="546" cy="110" r="1.0"/><circle cx="506" cy="82" r="0.7"/><circle cx="357" cy="9" r="0.6"/><circle cx="715" cy="54" r="1.2"/><circle cx="365" cy="119" r="0.9"/><circle cx="208" cy="43" r="0.6"/><circle cx="363" cy="111" r="0.9"/><circle cx="191" cy="53" r="1.0"/><circle cx="736" cy="5" r="1.4"/><circle cx="857" cy="30" r="1.3"/><circle cx="554" cy="51" r="0.9"/><circle cx="824" cy="8" r="1.3"/><circle cx="156" cy="118" r="0.6"/><circle cx="344" cy="117" r="0.5"/><circle cx="852" cy="72" r="1.6"/><circle cx="658" cy="16" r="0.7"/><circle cx="842" cy="67" r="1.4"/><circle cx="122" cy="98" r="1.3"/><circle cx="840" cy="132" r="0.6"/><circle cx="382" cy="5" r="0.5"/><circle cx="388" cy="15" r="0.7"/><circle cx="267" cy="128" r="1.2"/><circle cx="412" cy="104" r="0.6"/><circle cx="232" cy="130" r="0.6"/><circle cx="849" cy="17" r="1.5"/><circle cx="784" cy="21" r="1.4"/><circle cx="493" cy="51" r="1.4"/><circle cx="642" cy="47" r="1.0"/><circle cx="546" cy="154" r="1.0"/><circle cx="343" cy="141" r="1.1"/><circle cx="689" cy="23" r="0.9"/><circle cx="709" cy="152" r="0.8"/><circle cx="573" cy="3" r="0.7"/><circle cx="39" cy="61" r="0.6"/><circle cx="804" cy="29" r="0.6"/><circle cx="326" cy="78" r="1.0"/><circle cx="447" cy="63" r="0.6"/><circle cx="268" cy="139" r="1.0"/><circle cx="508" cy="41" r="1.2"/><circle cx="871" cy="141" r="1.4"/></g>
+<path fill="#e3b2e4" opacity=".24" d="M32 158l193-29-30 10 127-12-160 24 26-9zM190 184l137-16-13 6 46-2-91 11 16-6zm410-92 209-38-36 13 82-13-117 29 7-8zM381 104l94-10-37 8z"/>
+<path stroke="#fff1c1" stroke-width="2" opacity=".68" d="M327 68l47-25m-37 25 12-6"/>
+<circle fill="url(#sun)" cx="612" cy="225" r="64"/>
+<path fill="#ffc2a8" opacity=".69" d="M485 215l102-5-95 8zm144 19 131-12 35 5-108 8 20-5zm-158 3 104-6 41 4-98 1z"/>
+<g fill="#503062"><use href="#bird" transform="translate(488 150) rotate(-7) scale(.78)"/><use href="#bird" transform="translate(516 138) rotate(13) scale(.54)"/><use href="#bird" transform="translate(496 124) rotate(-18) scale(.49)"/><use href="#bird" transform="translate(543 115) scale(.38)"/></g>
+<path fill="#c37daa" d="M0 268l84-53 62-1 32-30 13 7 23-17 55 20 47-26 15 9 10-3 21 24 14-3 45 38 28-16 29 12 27-1 56 33 26-10 29 14 54-28 33-29 52 16 75-30 50 23v115H0Z"/>
+<path fill="#9362a0" d="M0 252l68-67 20 6 11-5 59 50 60-28 27 6 39-12 80 57 33-11 18 16 51-14 23 6 27-4 64 28 17-2 44-13 22-19 25-5 63-47 45 18 84-44v165H0Z"/>
+<path fill="url(#ridges)" d="M0 181l45-14 46 16 50 44 37-8 43 20 27-4 62 30 29-2 53 27 34 5 31 10 46-15 33 1 34-9 25 6 85-25 22-15 30-8 16-16 35 6 97-44v145H0Z"/>
+<path fill="url(#reflections)" d="M0 319h880v176H0z"/>
+<g opacity=".7" fill="#ffe6ac"><rect height="1" width="18" y="434" x="609" opacity="0.85"/><rect height="2" width="20" y="348" x="603" opacity="0.87"/><rect height="3" width="30" y="365" x="597" opacity="0.12"/><rect height="1" width="54" y="430" x="613" opacity="0.99"/><rect height="2" width="27" y="432" x="551" opacity="0.88"/><rect height="3" width="6" y="411" x="558" opacity="0.78"/><rect height="1" width="17" y="434" x="613" opacity="0.95"/><rect height="2" width="18" y="376" x="552" opacity="0.16"/><rect height="3" width="46" y="340" x="579" opacity="0.95"/><rect height="1" width="26" y="375" x="568" opacity="0.73"/><rect height="2" width="31" y="422" x="562" opacity="0.67"/><rect height="3" width="14" y="381" x="592" opacity="0.66"/><rect height="1" width="20" y="407" x="626" opacity="0.79"/><rect height="2" width="51" y="413" x="589" opacity="0.47"/><rect height="3" width="36" y="324" x="570" opacity="0.24"/><rect height="1" width="41" y="334" x="551" opacity="0.05"/><rect height="2" width="9" y="350" x="599" opacity="0.34"/><rect height="3" width="35" y="375" x="556" opacity="0.45"/><rect height="1" width="44" y="344" x="559" opacity="0.08"/><rect height="2" width="21" y="327" x="621" opacity="0.08"/><rect height="3" width="18" y="357" x="610" opacity="0.44"/><rect height="1" width="27" y="405" x="615" opacity="0.01"/><rect height="2" width="41" y="432" x="590" opacity="0.18"/><rect height="3" width="30" y="353" x="590" opacity="0.97"/><rect height="1" width="59" y="414" x="577" opacity="0.29"/><rect height="2" width="35" y="385" x="556" opacity="0.82"/><rect height="3" width="37" y="339" x="619" opacity="0.15"/><rect height="1" width="36" y="362" x="562" opacity="0.52"/><rect height="2" width="46" y="396" x="587" opacity="0.52"/><rect height="3" width="30" y="373" x="602" opacity="0.89"/><rect height="1" width="55" y="357" x="595" opacity="0.08"/><rect height="2" width="41" y="377" x="556" opacity="0.97"/><rect height="3" width="25" y="399" x="593" opacity="0.35"/><rect height="1" width="49" y="348" x="593" opacity="0.60"/><rect height="2" width="54" y="356" x="626" opacity="0.42"/><rect height="3" width="15" y="395" x="551" opacity="0.74"/><rect height="1" width="42" y="343" x="611" opacity="0.64"/><rect height="2" width="30" y="411" x="577" opacity="0.79"/><rect height="3" width="28" y="324" x="574" opacity="0.94"/><rect height="1" width="56" y="399" x="608" opacity="0.90"/><rect height="2" width="21" y="432" x="586" opacity="0.03"/><rect height="3" width="15" y="326" x="545" opacity="0.65"/><rect height="1" width="21" y="393" x="581" opacity="0.10"/><rect height="2" width="15" y="347" x="592" opacity="0.76"/><rect height="3" width="23" y="345" x="579" opacity="0.21"/><rect height="1" width="19" y="408" x="589" opacity="0.85"/><rect height="2" width="46" y="354" x="598" opacity="0.28"/><rect height="3" width="29" y="429" x="576" opacity="0.92"/><rect height="1" width="21" y="373" x="622" opacity="0.15"/><rect height="2" width="28" y="407" x="567" opacity="0.41"/><rect height="3" width="42" y="397" x="590" opacity="0.92"/><rect height="1" width="19" y="414" x="563" opacity="0.74"/><rect height="2" width="33" y="374" x="567" opacity="0.33"/><rect height="3" width="36" y="416" x="613" opacity="0.78"/><rect height="1" width="45" y="424" x="577" opacity="0.74"/><rect height="2" width="59" y="426" x="552" opacity="0.00"/><rect height="3" width="36" y="356" x="612" opacity="0.16"/><rect height="1" width="26" y="361" x="619" opacity="0.80"/><rect height="2" width="38" y="399" x="569" opacity="0.42"/><rect height="3" width="30" y="397" x="595" opacity="0.69"/><rect height="1" width="50" y="400" x="616" opacity="0.47"/><rect height="2" width="32" y="343" x="578" opacity="0.26"/><rect height="3" width="17" y="377" x="541" opacity="0.78"/><rect height="1" width="23" y="323" x="618" opacity="0.90"/><rect height="2" width="10" y="324" x="573" opacity="0.29"/><rect height="3" width="29" y="380" x="544" opacity="0.45"/><rect height="1" width="52" y="384" x="538" opacity="0.16"/><rect height="2" width="35" y="423" x="597" opacity="0.53"/><rect height="3" width="12" y="416" x="588" opacity="0.25"/></g>
+<path fill="#523d7c" d="M0 235l144 12 99 41 43 1 41 12 58 9 58 12-220 4L0 341zm880-37-90 55-58 15-69 31-39 5-12 8-92 8h360Z"/>
+<g fill="#392c68"><path d="M0 220l62 9 84 34 44 9 40 22 83 5 58 16 23 18-394 14Zm880 7-66 27-59 5-27 27-42 18-31 17-61 11 286 4Z"/><use href="#grove" transform="translate(0 249) scale(0.85)"/><use href="#grove" transform="translate(43 259) scale(0.79)"/><use href="#grove" transform="translate(86 269) scale(0.73)"/><use href="#grove" transform="translate(129 279) scale(0.67)"/><use href="#grove" transform="translate(172 289) scale(0.61)"/><use href="#grove" transform="translate(215 299) scale(0.54)"/><use href="#grove" transform="translate(258 309) scale(0.48)"/><use href="#grove" transform="translate(301 319) scale(0.42)"/><use href="#grove" transform="translate(865 255) scale(0.91)"/><use href="#grove" transform="translate(838 265) scale(0.84)"/><use href="#grove" transform="translate(811 275) scale(0.77)"/><use href="#grove" transform="translate(784 285) scale(0.69)"/><use href="#grove" transform="translate(757 295) scale(0.62)"/><use href="#grove" transform="translate(730 305) scale(0.55)"/><use href="#grove" transform="translate(703 315) scale(0.48)"/><use href="#grove" transform="translate(676 325) scale(0.41)"/></g>
+<path fill="#201e4d" d="M0 236l62 14 51 34 69 15 54 34 85 16 107 13-263 15L0 394Zm880 21-65 27-37 38-54 8-36 13-47 14 239-4Z"/>
+<g fill="#222049"><use href="#grove" transform="translate(74 297) scale(1.32)"/><use href="#grove" transform="translate(148 309) scale(1.15)"/><use href="#grove" transform="translate(207 334) scale(.7)"/><use href="#grove" transform="translate(240 355) scale(.54)"/><use href="#grove" transform="translate(283 355) scale(.5)"/><use href="#grove" transform="translate(320 355) scale(.34)"/><use href="#grove" transform="translate(744 332) scale(.87)"/><use href="#grove" transform="translate(693 345) scale(.56)"/></g>
+<g fill="#111336"><path d="M0 282l40 32 82 10 49 29 88 17 54 18 69 11 52 19 94 26 66 51H0ZM880 291l-47 32-28 6-57 44-50 8-74 38-49 19-63 20-108 37h476Z"/>
+<use href="#grove" transform="translate(38 350) scale(2.1)"/><use href="#fir" transform="translate(101 355) scale(3.58)"/><use href="#fir" transform="translate(28 341) scale(4.3)"/><use href="#fir" transform="translate(151 368) scale(1.85)"/><use href="#grove" transform="translate(167 389) scale(1.3)"/><use href="#grove" transform="translate(243 405) scale(.96)"/><use href="#fir" transform="translate(771 385) scale(2.8)"/><use href="#fir" transform="translate(823 355) scale(2.34)"/><use href="#fir" transform="translate(873 350) scale(4.7)"/><use href="#grove" transform="translate(694 397) scale(1.5)"/><use href="#grove" transform="translate(653 416) scale(.9)"/>
+<path d="M280 386v-48h56v59zm-14-46 41-29 41 29zm58-22v-15h5v21z"/><path fill="#ffba76" d="M293 345h8v14h-8zm12 0h8v14h-8zm12 0h8v14h-8zm-20-14h19l-10-9z"/><circle fill="url(#light)" cx="309" cy="352" r="39"/>
+</g>
+<g fill="#0b0f2e"><use href="#grove" transform="translate(-19 483) scale(2.6)"/><use href="#grove" transform="translate(158 493) scale(1.85)"/><use href="#grove" transform="translate(732 487) scale(2.7)"/><path d="M0 389l113 31 125 22 123 53H0Zm880 11-92 20-146 75h238Z"/></g>
+</svg>
+<img id="thumb" hidden alt="" referrerpolicy="no-referrer"><div class="film"></div><span id="badge" class="badge"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>লক করা</span><span id="seal" class="seal"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></div>
+<video id="movie" controls playsinline preload="none" hidden></video>
+<h1 class="name" id="name">চ্যানেলের ভিডিও লিংক থেকে খুলুন</h1>
+<p class="hint" id="hint">যে ভিডিওটি দেখতে চান, চ্যানেলে সেই পোস্টের লিংকে ট্যাপ করুন।</p>
+<button class="playBtn" id="playBtn" hidden></button>
+<a id="open" class="link primary" hidden rel="noopener noreferrer">Telegram-এ খুলুন</a>
+<p role="status" class="hint warn" id="detail" hidden></p>
+</article>
+<small>@ViralhubHD_bot</small>
+</main>
+<script>
+"use strict";
+const Hub = (()=>{
+  const blog = 'ayesha3o.blogspot.com';
+  const github = 'sumaiyacreations.github.io';
+  const bot = 'ViralhubHD_bot';
+  const published = 'https://'+github+'/viralhub-miniapp/watch.html';
+  function https(raw) {
+    if (typeof raw!=='string' || !/^https:\/\//i.test(raw) || /[\x00-\x20\\\x7f]/.test(raw)) throw Error('সঠিক https:// লিংক দিন।');
+    let u; try{ u=new URL(raw) }catch{throw Error('লিংকটি সঠিক নয়।')}
+    if (u.protocol!=='https:' || u.port || u.username || u.password || !/^[\w.-]+\.[a-z]{2,63}$/.test(u.hostname) || /\.(?:test|local|localhost|internal|invalid)$/.test(u.hostname)) throw Error('একটি পাবলিক HTTPS লিংক দিন।');
+    return u;
+  }
+  function media(type,raw){
+    const u=https(raw);
+    if(type==='b'){
+      if(u.hostname!==blog || !/^\/(?:\d{4}\/(?:0[1-9]|1[0-2])|p)\/[A-Za-z\d_%.-]+\.html$/.test(u.pathname) || /%(?:2f|5c|3f|23)/i.test(u.pathname)) throw Error('ayesha3o.blogspot.com-এর একটি পোস্টের লিংক দিন।');
+      return u.origin+u.pathname;
+    }
+    if(type!=='m'||!/\.mp4$/i.test(u.pathname)) throw Error('সরাসরি .mp4 ফাইলের HTTPS লিংক দিন।');
+    return u.href;
+  }
+  function thumbnail(raw){
+    if(!raw) return '';
+    const u=https(raw);
+    if(!['blogger.googleusercontent.com','lh3.googleusercontent.com','lh4.googleusercontent.com','lh5.googleusercontent.com','lh6.googleusercontent.com',github,'1.bp.blogspot.com','2.bp.blogspot.com','3.bp.blogspot.com','4.bp.blogspot.com'].includes(u.hostname)) throw Error('Blogger বা নিজের GitHub Pages-এর ছবির লিংক দিন, অথবা খালি রাখুন।');
+    if(u.hostname===github && !u.pathname.startsWith('/viralhub-miniapp/')) throw Error('viralhub-miniapp ফোল্ডারের ছবি দিন।');
+    u.hash='';
+    return u.href;
+  }
+  function title(s){
+    if(typeof s!=='string'||s.length>90||/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(s)) throw Error('শিরোনাম ৯০ অক্ষরের মধ্যে রাখুন।');
+    return s.trim()||'ViralHub ভিডিও';
+  }
+  const bytes = new TextEncoder();
+  function encode(info) {
+    const url=media(info.kind,info.url);
+    const target=info.kind==='b'?new URL(url).pathname:url.slice(8);
+    const img=thumbnail(info.cover).replace(/^https:\/\/blogger\.googleusercontent\.com\//,'@');
+    const plain=JSON.stringify([info.kind,target,title(info.title),img]);
+    const b64=btoa(String.fromCharCode(...bytes.encode(plain))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    const key='vh1_'+b64;
+    if(key.length>512) throw Error('লিংকটি Telegram-এর সীমা ছাড়িয়েছে। থাম্বনেইল বাদ দিন বা শিরোনাম ছোট করুন।');
+    return key;
+  }
+  function decode(key){
+    if(typeof key!=='string'||!/^vh1_[a-zA-Z0-9_-]{1,508}$/.test(key)) throw Error('invalid key');
+    const str=atob(key.slice(4).replace(/-/g,'+').replace(/_/g,'/'));
+    const parts=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(str,c=>c.charCodeAt(0))));
+    if(!Array.isArray(parts)||parts.length!==4||!parts.every(v=>typeof v==='string')) throw Error('invalid payload');
+    const [kind,path,name,img]=parts;
+    const url=media(kind,kind==='b'?'https://'+blog+path:'https://'+path);
+    const result={kind,url,title:title(name),cover:thumbnail(img.replace(/^@/,'https://blogger.googleusercontent.com/'))};
+    if(encode(result)!==key) throw Error('invalid data');
+    return result;
+  }
+  function link(key,short=''){
+    if(short&&!/^[a-zA-Z0-9_]{3,30}$/.test(short)) throw Error('BotFather-এর সঠিক Short Name দিন।');
+    return 'https://t.me/'+bot+(short?'/'+short:'')+'?startapp='+key;
+  }
+  function confirmed(event,zone,ymid) {
+    return !!event && event.reward_event_type==='valued' &&
+      (event.zone_id==null||String(event.zone_id)===String(zone)) &&
+      (event.variable2==null||event.variable2===''||String(event.variable2)===ymid);
+  }
+  function displayCover(img,url) {
+    img.hidden=true;
+    img.onerror=()=>{img.hidden=true};
+    img.onload=()=>{img.hidden=false};
+    if(url)img.src=url;
+    else img.removeAttribute('src');
+  }
+  return {encode,decode,bot,published,link,media,thumbnail,title,confirmed,displayCover};
+})();
+
+(()=>{
+  const zone='12483878', id='show_'+zone;
+  const tg=window.Telegram?.WebApp;
+  const $=key=>document.getElementById(key);
+  const action=$('playBtn'), movie=$('movie'), detail=$('detail'), hint=$('hint');
+  const icon=i=>'<svg class="i" aria-hidden="true"><use href="#i-'+i+'"/></svg>';
+  const say=message=>{detail.textContent=message; detail.hidden=!message};
+  const label=(name,word,wait=false)=>{
+    action.innerHTML=icon(name);action.append(document.createTextNode(word));action.disabled=wait;action.hidden=false;
+  };
+  try{tg?.ready();tg?.expand()}catch{}
+  const key=tg?.initDataUnsafe?.start_param||new URLSearchParams(location.search).get('tgWebAppStartParam');
+  if(!key)return;
+  let item;
+  try{item=Hub.decode(key)}catch{
+    $('name').textContent='ভিডিও লিংকটি সঠিক নয়';
+    hint.textContent='চ্যানেল থেকে পুরো লিংকটি আবার খুলুন।'; return;
+  }
+  $('name').textContent=item.title;
+  const isPost=item.kind==='b';
+  if (!tg?.initData || location.protocol!=='https:') {
+    hint.textContent='বিজ্ঞাপন দেখে ভিডিওটি খুলতে Telegram Mini App ব্যবহার করুন।';
+    $('open').href=Hub.link(key);$('open').hidden=false;return;
+  }
+  Hub.displayCover($('thumb'),item.cover);
+  let unlocked=false, busy=false,attempt=0, phase='init',ymid;
+  const deadline=(promise,ms)=>{
+    let handle;
+    return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{handle=setTimeout(()=>reject(Error('timeout')),ms)})]).finally(()=>clearTimeout(handle));
+  };
+  function sdk(){
+    if(typeof window[id]==='function')return Promise.resolve();
+    document.getElementById('adlib')?.remove();
+    return new Promise((resolve,reject)=>{
+      const tag=document.createElement('script');
+      tag.id='adlib';tag.src='https://libtl.com/sdk.js';tag.dataset.zone=zone;tag.dataset.sdk=id;
+      tag.onload=()=>typeof window[id]==='function'?resolve():reject(Error('SDK unavailable'));
+      tag.onerror=()=>reject(Error('SDK unavailable')); document.head.appendChild(tag);
+    });
+  }
+  function retry(message){
+    phase='error';busy=false;say(message);
+    label('again','আবার চেষ্টা করুন');
+  }
+  async function prepare(){
+    if(unlocked||busy)return;
+    busy=true;phase='loading';say('');
+    hint.textContent='একটি বিজ্ঞাপন দেখুন। Monetag নিশ্চিত করলে ভিডিওটি খুলবে। কোনো Stars লাগবে না।';
+    label('ad','বিজ্ঞাপন লোড হচ্ছে…',true);
+    try {
+      ymid=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+      await deadline(sdk(),13000);
+      await deadline(window[id]({type:'preload',ymid}),20000);
+      phase='ready';busy=false;label('ad','বিজ্ঞাপন দেখুন');
+    } catch{retry('এখন বিজ্ঞাপন পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।')}
+  }
+  function grant(){
+    unlocked=true;phase='granted';busy=false;say('');
+    $('seal').classList.add('ok');$('seal').innerHTML=icon('unlock');
+    $('badge').innerHTML=icon('check')+'আনলক হয়েছে'; action.classList.add('ready');
+    hint.textContent=isPost?'ভিডিওটি দেখতে ayesha3o.blogspot.com খুলুন।':'আপনার ভিডিও প্রস্তুত।';
+    label(isPost?'external':'play',isPost?'Blogger-এ ভিডিও দেখুন':'ভিডিও চালান');
+  }
+  async function watch(){
+    if(phase!=='ready'||busy||unlocked)return;
+    busy=true;phase='watching';say('');label('ad','বিজ্ঞাপনের ফলাফলের জন্য অপেক্ষা করুন…',true);
+    const current=++attempt;
+    try{
+      const result=await deadline(window[id]({ymid,requestVar:'video_unlock'}),180000);
+      if(current!==attempt)return;
+      if(Hub.confirmed(result,zone,ymid))grant();
+      else retry('Monetag এই বিজ্ঞাপনের রিওয়ার্ড নিশ্চিত করেনি। ভিডিওটি এখনও লক করা আছে।');
+    }catch{retry('বিজ্ঞাপন যাচাই করা যায়নি। আবার চেষ্টা করুন।')}
+  }
+  function play(){
+    if(!unlocked)return;
+    say('');
+    if(isPost){
+      try{tg.openLink(item.url)}catch{say('পোস্টটি খোলা যায়নি। Telegram আপডেট করে আবার চেষ্টা করুন।')}
+      return;
+    }
+    $('poster').hidden=true;movie.hidden=false;action.hidden=true;
+    movie.onerror=()=>{say('ভিডিও লোড হয়নি। লিংকটি সচল আছে কি না চ্যানেল মালিককে যাচাই করতে বলুন।');label('again','আবার চালান')};
+    movie.src=item.url;
+    movie.play().catch(()=>{ if(!movie.error)say('প্লেয়ারের প্লে বাটনে ট্যাপ করুন।') });
+  }
+  action.addEventListener('click',()=>{if(busy)return;if(unlocked)play();else if(phase==='ready')watch();else prepare()});
+  prepare();
+})();
+
+</script>
+</body></html>
