@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#eff6f3">
 <title>Bangla Collection · চ্যানেল ও গ্রুপ</title>
-<script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
+<script id="sdk" src="https://telegram.org/js/telegram-web-app.js?65" async></script>
 <style>
 :root{color-scheme:light dark;--paper:#eff6f3;--card:#fff;--ink:#172f32;--line:#dbe8e3;--plain:#4d6665;--green:#136955;--arrow:#e7f5ee;--focus:#05775b;--shadow:0 4px 12px #133e3506;--frame:#e3efe9}
 *{box-sizing:border-box}
@@ -47,6 +47,59 @@ footer svg{flex-shrink:0;width:16px;height:16px}
  body{padding-inline:11px}header{padding:17px 16px 18px;border-radius:20px}h1{margin-top:10px}ol{gap:8px;margin-top:12px}a{padding:10px;gap:10px;min-height:64px;border-radius:16px}.pic{width:42px;height:42px;border-radius:13px}.go{width:30px;height:30px}.name{font-size:16px}.brand{font-size:14px}footer{margin-top:13px;font-size:12px}}
 @media(max-width:330px){.name{font-size:15px}.pic{height:35px;width:35px}.pic svg{width:21px;height:21px}.sky{right:-14px;width:34%}.go{width:27px;height:27px}a{gap:8px}header p{max-width:83%;font-size:13px}}
 @media(prefers-color-scheme:dark){:root{--paper:#101f20;--card:#192e2e;--ink:#f3faf6;--line:#2c4342;--plain:#bbd1cb;--green:#96e7c6;--arrow:#23443d;--focus:#91e5c1;--shadow:none}}
+[hidden]{display:none!important}
+header{padding:20px 20px 15px;border-radius:23px}
+.sky{width:35%;height:128px;top:-7px;right:1px}
+h1{margin-top:10px;font-size:clamp(25px,7vw,30px)}
+header p{max-width:none}
+#intro{font-size:14px;margin-top:3px;color:#e2fff1;line-height:1.55;max-width:74%}
+#flow{margin-top:14px}
+button{border:0;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff4ae;outline-offset:3px}
+#launch{min-height:55px;width:100%;padding:10px 16px;display:flex;align-items:center;justify-content:center;background:#c4fad7;color:#0a4a3f;border-radius:15px;box-shadow:0 3px 11px #052e2925;gap:10px;position:relative;isolation:isolate;overflow:hidden;font-size:18px;font-weight:720;line-height:1.35;transition:background .16s,transform .13s}
+#launch:active{transform:scale(.985)}
+#launch svg{width:22px;height:22px;flex:none;stroke-linecap:round;stroke-linejoin:round}
+#launch .forward{width:20px;height:20px;position:absolute;right:16px;fill:none;stroke:currentColor;stroke-width:2}
+#label[lang=en]{font:800 17px/1.3 system-ui,sans-serif;letter-spacing:.7px}
+#info{font-size:13px;line-height:1.52;color:#e7fff3;margin:12px auto 0;text-align:center;max-width:none}
+#nextrow{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:2px 1px 10px}
+#nextname{font-size:16px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+#count{white-space:nowrap;margin-left:auto;font:650 13px/1.5 "Noto Sans Bengali",system-ui,sans-serif;border-radius:8px;padding:2px 9px;background:#ffffff20;color:#daf7e9}
+#meter{display:flex;gap:5px;margin-bottom:12px}
+#meter i{background:#ffffff3d;height:4px;border-radius:3px;flex:1}
+#meter .seen{background:#a6f4bf}
+#meter .up{background:#ffe3a5}
+#below{display:flex;align-items:center;justify-content:space-between;gap:7px;padding-top:5px}
+#below button{color:#e8fff5;background:transparent;font-size:14px;line-height:1.3;font-weight:600;min-height:40px;padding:6px;border-radius:10px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b6eed38c}
+#below button:active{background:#ffffff1a}
+#hint{font-size:13px;line-height:1.5;color:#d5f8e6}
+#below #stop{background:#ffe9b8;color:#463512;flex:none;min-width:76px;text-decoration:none}
+#timer{position:absolute;left:0;bottom:0;width:100%;height:4px;transform-origin:left center;background:#e49b29;z-index:-1;transform:scaleX(0)}
+#launch.running #timer{animation:wait 3s linear forwards}
+@keyframes wait{to{transform:scaleX(1)}}
+main.started h1,main.started #intro{display:none}
+main.started .sky{height:84px;top:-17px;right:-8px;width:99px}
+main.started header{padding-bottom:9px}
+main.started #flow{margin-top:19px}
+main.started #info{margin-top:4px;color:#d5f8e6}
+main.started ol{margin-top:13px}
+main.started nav a.upcoming{border-color:var(--green);box-shadow:inset 0 0 0 .55px var(--green)}
+nav a.upcoming .go{background:var(--green);color:var(--card)}
+nav a.upcoming small{color:var(--green);letter-spacing:.15px}
+ol{gap:9px;margin-top:14px}
+a{min-height:70px;padding:10px 14px}
+.pic{width:46px;height:46px}
+footer{margin-top:15px}
+@media(hover:hover){#launch:hover{background:#d8ffe4}}
+@media(max-width:370px),(max-height:710px){
+ header{padding:15px 15px 12px}.sky{height:109px;right:0}h1{margin-top:7px}#intro{font-size:13px}
+ #launch{min-height:49px;font-size:16px}#launch .forward{right:12px}
+ #info{font-size:12px;margin-top:9px}#flow,main.started #flow{margin-top:12px}
+ #nextname{font-size:15px}#nextrow{margin-bottom:8px}#below button{font-size:13px}
+ #meter{margin-bottom:9px}ol{gap:7px;margin-top:10px}a{min-height:62px;padding:8px 11px}
+ .pic{width:40px;height:40px}footer{margin-top:12px}#hint{font-size:12px}}
+@media(max-width:338px){.sky{width:29%}#nextname{font-size:14px}#count{font-size:12px}#below{flex-wrap:wrap}#below #stop{min-width:60px}#hint{max-width:49%}.pic{width:34px;height:34px}a{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){#launch.running #timer{animation:none}#launch{transition:none}}
 </style>
 </head>
 <body>
@@ -58,13 +111,31 @@ footer svg{flex-shrink:0;width:16px;height:16px}
  <header>
   <div class="brand"><svg aria-hidden="true" viewBox="0 0 28 28"><rect x="1" y="1" width="26" height="26" rx="9" fill="#bcf3cc"/><use href="#plane" x="3" y="3" width="21" height="21" color="#0e5648"/></svg>Bangla Collection</div>
   <h1>চ্যানেল ও গ্রুপ</h1>
-  <p>খুলতে পছন্দের নামটিতে চাপুন।</p>
+  <p id="intro">খুলতে পছন্দের নামটিতে চাপুন।</p>
   <svg class="sky" aria-hidden="true" viewBox="0 0 174 160" fill="none">
    <circle cx="125" cy="70" r="109" fill="#afffdf" fill-opacity=".035"/><circle cx="125" cy="70" r="86" stroke="#a1f3d8" stroke-opacity=".15"/><circle cx="125" cy="70" r="61" stroke="#a1f3d8" stroke-opacity=".17"/>
    <path d="M0 153c43 0 72-18 63-37-7-15-28 2-15 12 15 12 33-11 46-30" stroke="#98e3c4" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round"/>
    <path d="m50 70 102-39-27 79-34-23z" fill="#f6fff8"/><path d="m50 70 29 10 73-49z" fill="#d1f4df"/><path d="m79 80 5 28 12-23 56-54z" fill="#85cfb2"/><path d="m84 108 19-14-12-7 61-56z" fill="#52ad90"/>
    <g fill="#f4de97"><path d="m56 22 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM147 108l1.5 5.5 5.5 1.5-5.5 1.5-1.5 5.5-1.5-5.5-5.5-1.5 5.5-1.5z"/><circle cx="24" cy="82" r="2.5"/><circle cx="109" cy="20" r="2"/></g>
   </svg>
+  <section id="flow" aria-label="এক এক করে সব লিংক খুলুন" hidden>
+   <div id="meter" aria-hidden="true" hidden></div>
+   <div id="nextrow" aria-live="polite" aria-atomic="true" hidden>
+    <span id="nextname"></span><span id="count"></span>
+   </div>
+   <button type="button" id="launch" aria-describedby="info">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#plane"/></svg>
+    <span id="label" lang="en">JOIN ALL</span>
+    <svg class="forward" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg>
+    <span id="timer" aria-hidden="true"></span>
+   </button>
+   <div id="below" hidden>
+    <span id="hint" role="status"></span>
+    <button id="stop" type="button" hidden>থামান</button>
+    <button id="reset" type="button">রিসেট</button>
+   </div>
+   <p id="info">প্রতি লিংকে নিজে Join বা Request to Join চাপুন।</p>
+  </section>
  </header>
  <nav aria-label="Telegram লিংক"><ol>
   <li><a href="https://t.me/+J2KJ4QU9arE3Yjg9" rel="noopener noreferrer">
@@ -91,18 +162,165 @@ footer svg{flex-shrink:0;width:16px;height:16px}
  <footer><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg>লিংকগুলো Telegram-এ খুলবে</footer>
 </main>
 <script>
-document.addEventListener('DOMContentLoaded',function(){
-  const app=window.Telegram?.WebApp;
-  if(!app || !app.initData) return;
-  for(const a of document.querySelectorAll('nav a')){
-    a.addEventListener('click',function(e){
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
-      if(typeof app.openTelegramLink!=='function'||!app.isVersionAtLeast?.('6.1'))return;
-      try{app.openTelegramLink(a.href);e.preventDefault()}catch{}
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const links=Array.from(document.querySelectorAll('nav a'));
+  const names=links.map(a=>a.querySelector('.name').lastChild.textContent.trim());
+  const seq=links.map(a=>a.querySelector('small').textContent);
+  const n=links.length,main=document.querySelector('main');
+  const bn=x=>String(x).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+  const dots=links.map(()=>$('meter').appendChild(document.createElement('i')));
+  const storage='bangla-collection:step:v1';
+  // Only the position and its expiry are cached. This isn't a membership check.
+  function read(){
+    try{
+      const state=JSON.parse(localStorage.getItem(storage));
+      if(state && Number.isInteger(state.step) && state.step>0 && state.step<n &&
+         Date.now()<state.until && state.until-Date.now()<=1800000)return state.step;
+    }catch{}
+    return 0;
+  }
+  let step=read(),app=null,automatic=false,waiting=null,clock=null;
+  let nextTap=0,more='',restored=step>0;
+  function write(){
+    try{
+      if(step===0||step>=n)localStorage.removeItem(storage);
+      else localStorage.setItem(storage,JSON.stringify({step,until:Date.now()+1800000}));
+    }catch{}
+  }
+  function stopWatching(){
+    waiting=null;
+    if(clock!==null)clearInterval(clock);
+    clock=null;
+    $('launch').classList.remove('running');
+  }
+  function display(){
+    const active=step>0,finished=step===n;
+    main.classList.toggle('started',active);
+    $('flow').hidden=false;
+    $('meter').hidden=$('nextrow').hidden=$('below').hidden=!active;
+    $('intro').textContent=automatic?'ফিরলে পরের লিংক খুলবে।':'এক এক করে সব লিংক খুলুন।';
+    $('label').lang=active?'bn':'en';
+    $('label').textContent=!active?'JOIN ALL':finished?'আবার শুরু করুন':'পরেরটি খুলুন';
+    $('nextname').textContent=finished?'শেষ · '+names[n-1]:active?'পরবর্তী · '+names[step]:'';
+    $('count').textContent=bn(Math.min(n,step+1))+' / '+bn(n);
+    $('launch').setAttribute('aria-label',!active?'JOIN ALL · '+names[0]:finished?'আবার শুরু করুন':'পরেরটি খুলুন · '+names[step]);
+    $('stop').hidden=!waiting;
+    $('reset').hidden=clock!==null;
+    $('hint').textContent=more||(finished?'সব লিংক শেষ।':restored?'আগের ধাপ থেকে চালিয়ে যান।':waiting?'ফিরলে পরেরটি খুলবে।':'ফিরে উপরের বাটনে চাপুন।');
+    $('info').textContent=finished?'কোথায় যোগ দিয়েছেন তা Telegram-এ দেখুন।':'প্রতি লিংকে নিজে Join বা Request to Join চাপুন।';
+    links.forEach((link,i)=>{
+      const upcoming=active&&i===step;
+      link.classList.toggle('upcoming',upcoming);
+      if(upcoming)link.setAttribute('aria-current','step');else link.removeAttribute('aria-current');
+      link.querySelector('small').textContent=seq[i]+(upcoming?'  ·  পরবর্তী':'');
+      dots[i].className=i<step?'seen':upcoming?'up':'';
     });
   }
-  try{app.ready();app.expand()}catch{}
-});
+
+  // A new invite must follow either a tap or one matched leave/return cycle.
+  // Never run a chain of blind timers while the user is reading a chat.
+  function left(){
+    if(!waiting)return;
+    if(clock!==null || (!waiting.away && Date.now()-waiting.sent>6500)){
+      stopWatching();more='চালাতে উপরের বাটনে চাপুন।';display();return;
+    }
+    waiting.away=true;
+  }
+  function back(){
+    const visit=waiting;
+    if(!visit?.away || clock!==null || document.hidden || app?.isActive===false)return;
+    if(Date.now()-visit.sent>180000 || step!==visit.expected){
+      stopWatching();more='চালাতে উপরের বাটনে চাপুন।';display();return;
+    }
+    const due=Date.now()+3000;
+    const update=()=>{
+      if(waiting!==visit)return;
+      const remaining=due-Date.now();
+      if(document.hidden||app?.isActive===false||remaining< -1200){
+        stopWatching();more='চালাতে উপরের বাটনে চাপুন।';display();return;
+      }
+      if(remaining<=0){advance(true);return}
+      const note=bn(Math.ceil(remaining/1000))+' সেকেন্ড পর খুলবে';
+      if(note!==more){more=note;$('hint').textContent=note}
+    };
+    clock=setInterval(update,125);
+    $('launch').classList.add('running');display();update();
+  }
+  function advance(fromReturn){
+    if(document.hidden||(!fromReturn&&Date.now()<nextTap))return;
+    if(fromReturn&&(!waiting?.away||waiting.expected!==step||!app||app.isActive===false))return;
+    stopWatching();
+    nextTap=Date.now()+750;
+    restored=false;
+    more='';
+    const i=step===n?0:step;
+    const dest=links[i].href;
+    // Save before navigation: some Telegram clients close the Mini App.
+    step=i+1;write();
+    if(automatic&&step<n)waiting={sent:Date.now(),expected:step,away:false};
+    display();
+    if(app){
+      try{
+        app.openTelegramLink(dest);
+        const ticket=waiting;
+        if(ticket)setTimeout(()=>{
+          if(waiting===ticket&&!ticket.away){
+            stopWatching();more='পরেরটির জন্য উপরে চাপুন।';display();
+          }
+        },6600);
+        return;
+      }catch{
+        stopWatching();
+        if(fromReturn){
+          step=i;nextTap=0;write();more='পরেরটি খুলতে নিজে চাপুন।';display();return;
+        }
+        display();
+      }
+    }
+    // Ordinary browsers use a user gesture and a single navigation.
+    if(!fromReturn)window.location.assign(dest);
+  }
+  $('launch').addEventListener('click',()=>advance(false));
+  $('stop').addEventListener('click',()=>{
+    stopWatching();more='থামানো হয়েছে।';display();$('launch').focus({preventScroll:true});
+  });
+  $('reset').addEventListener('click',()=>{
+    stopWatching();step=0;nextTap=0;restored=false;more='';write();display();$('launch').focus({preventScroll:true});
+  });
+  links.forEach(a=>a.addEventListener('click',e=>{
+    stopWatching();more=step && step<n?'চালাতে উপরের বাটনে চাপুন।':'';display();
+    if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||e.button!==0||!app)return;
+    try{app.openTelegramLink(a.href);e.preventDefault()}catch{}
+  }));
+  window.addEventListener('pagehide',()=>{stopWatching()});
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted){stopWatching();more='';nextTap=0;display()}
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(!automatic)return;
+    if(document.hidden)left();else back();
+  });
+  function connect(){
+    const tg=window.Telegram?.WebApp;
+    if(app||!tg?.initData||typeof tg.openTelegramLink!=='function')return;
+    try{
+      if(!tg.isVersionAtLeast('6.1'))return;
+      app=tg;
+      if(tg.isVersionAtLeast('8.0')&&typeof tg.onEvent==='function'){
+        tg.onEvent('deactivated',left);
+        tg.onEvent('activated',back);
+        automatic=true;
+      }
+    }catch{}
+    display();
+    try{tg.ready();tg.expand()}catch{}
+  }
+  display();
+  $('sdk').addEventListener('load',connect);
+  connect();
+})();
 </script>
 </body>
 </html>
