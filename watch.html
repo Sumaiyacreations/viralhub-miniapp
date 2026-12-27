@@ -2,6 +2,7 @@
 <html lang="bn"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viralhub-player" content="short-v2">
 <meta name="referrer" content="no-referrer">
 <title>ViralHub · ভিডিও দেখুন</title>
 <style>
@@ -101,7 +102,7 @@ small{display:block;text-align:center;margin:20px auto;color:var(--sub);font-siz
 <a id="open" class="link primary" hidden rel="noopener noreferrer">Telegram-এ খুলুন</a>
 <p role="status" class="hint warn" id="detail" hidden></p>
 </article>
-<small>@ViralhubHD_bot</small>
+<small>@ViralhubHD_bot · /watch · v2</small>
 </main>
 <script>
 "use strict";
@@ -178,6 +179,69 @@ const Hub = (()=>{
   return {encode,decode,bot,published,link,media,thumbnail,title,confirmed,displayCover};
 })();
 
+// Public records contain no credentials. Only the numeric key selects the filename.
+const Short = (() => {
+  const root='https://sumaiyacreations.github.io/viralhub-miniapp/';
+  const valid=id=>typeof id==='string'&&/^[1-9][0-9]{0,8}$/.test(id);
+  function file(id){
+    if(!valid(id))throw Error('ভিডিও নম্বর সঠিক নয়।');
+    return 'vh-'+id+'.json';
+  }
+  function normalize(v){
+    if(!v||!['b','m'].includes(v.kind)||typeof v.url!=='string'||typeof v.cover!=='string'||typeof v.title!=='string') throw Error('এই ভিডিওর তথ্য পড়া যায়নি।');
+    const url=Hub.media(v.kind,v.url);
+    const cover=Hub.thumbnail(v.cover);
+    if(url.length>4096 || cover.length>4096)throw Error('ভিডিও বা ছবির ঠিকানা ৪০৯৬ অক্ষরের মধ্যে রাখুন।');
+    if(v.kind==='m' && /[?&](?:x-amz-signature|x-goog-signature|access_token|api_key|signature|sig|auth|token|key|secret|password)=/i.test(url))throw Error('গোপন কী বা স্বাক্ষরযুক্ত MP4 লিংক প্রকাশ করবেন না।');
+    return {kind:v.kind,url,title:Hub.title(v.title),cover};
+  }
+  function record(id,data){
+    file(id);
+    return {version:2,id,...normalize(data)};
+  }
+  function parse(id,str){
+    if(typeof str!=='string'||str.length>24000)throw Error('ভুল রেকর্ড।');
+    let obj;try{obj=JSON.parse(str)} catch{throw Error('ভিডিওর তথ্যটি সঠিক JSON নয়।')}
+    if(obj?.version!==2||obj.id!==id)throw Error('ভিডিওর নম্বর মিলছে না।');
+    return record(id,obj);
+  }
+  const same=(a,b)=>JSON.stringify(normalize(a))===JSON.stringify(normalize(b));
+  const json=rec=>JSON.stringify(record(rec.id,rec),null,2)+'\n';
+  const link=id=>{file(id);return Hub.link(id,'watch')};
+  const random=()=>String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+  function number(data){
+    const matches=new URL(data.url).pathname.match(/(?:^|[_\/-])([1-9]\d{0,8})\.(?:html|mp4)$/i);
+    return matches?.[1]||random();
+  }
+  function legacy(input){
+    let u;try{u=new URL(input)}catch{return null}
+    if(u.protocol!=='https:'||u.host!=='t.me'||!/^\/viralhubhd_bot(?:\/watch)?\/?$/i.test(u.pathname))return null;
+    const token=u.searchParams.get('startapp');
+    if(!token?.startsWith('vh1_'))return null;
+    return Hub.decode(token);
+  }
+  async function getText(url,ms=10000){
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+    try{
+      const res=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+      if(!res.ok||Number(res.headers?.get('content-length'))>250000)throw Error('file unavailable');
+      return await res.text();
+    }finally{clearTimeout(t)}
+  }
+  async function read(id){
+    const filename=file(id);
+    const url=root+filename;
+    let str;
+    try{str=await getText(url,6000)}
+    catch{
+      // An unpublished Pages deployment may lag behind the new public commit.
+      str=await getText('https://raw.githubusercontent.com/Sumaiyacreations/viralhub-miniapp/main/'+filename,6000);
+    }
+    return parse(id,str);
+  }
+  return {root,valid,file,normalize,record,parse,json,same,link,random,number,legacy,read,getText};
+})();
+
 (()=>{
   const zone='12483878', id='show_'+zone;
   const tg=window.Telegram?.WebApp;
@@ -191,16 +255,32 @@ const Hub = (()=>{
   try{tg?.ready();tg?.expand()}catch{}
   const key=tg?.initDataUnsafe?.start_param||new URLSearchParams(location.search).get('tgWebAppStartParam');
   if(!key)return;
-  let item;
-  try{item=Hub.decode(key)}catch{
-    $('name').textContent='ভিডিও লিংকটি সঠিক নয়';
-    hint.textContent='চ্যানেল থেকে পুরো লিংকটি আবার খুলুন।'; return;
+  async function resolve(){
+    if(Short.valid(key)){
+      say('');$('name').textContent='ভিডিও খোঁজা হচ্ছে…';
+      hint.textContent='ভিডিও নম্বর '+key;
+      action.hidden=true;
+      try{const found=await Short.read(key);action.onclick=null;start(found)}
+      catch{
+        $('name').textContent='ভিডিওটি এখন পাওয়া যাচ্ছে না';
+        hint.textContent='লিংকটি নতুন হলে একটু পরে চেষ্টা করুন। না খুললে চ্যানেল থেকে লিংকটি আবার নিন।';
+        label('again','আবার চেষ্টা করুন');action.onclick=resolve;
+      }
+    }else{
+      let v;
+      try{v=Hub.decode(key)}catch{
+        $('name').textContent='ভিডিও লিংকটি সঠিক নয়';
+        hint.textContent='চ্যানেল থেকে পুরো লিংকটি আবার খুলুন।';return;
+      }
+      start(v);
+    }
   }
+  function start(item){
   $('name').textContent=item.title;
   const isPost=item.kind==='b';
   if (!tg?.initData || location.protocol!=='https:') {
     hint.textContent='বিজ্ঞাপন দেখে ভিডিওটি খুলতে Telegram Mini App ব্যবহার করুন।';
-    $('open').href=Hub.link(key);$('open').hidden=false;return;
+    $('open').href=Hub.link(key,'watch');$('open').hidden=false;return;
   }
   Hub.displayCover($('thumb'),item.cover);
   let unlocked=false, busy=false,attempt=0, phase='init',ymid;
@@ -266,6 +346,8 @@ const Hub = (()=>{
   }
   action.addEventListener('click',()=>{if(busy)return;if(unlocked)play();else if(phase==='ready')watch();else prepare()});
   prepare();
+  }
+  resolve();
 })();
 
 </script>
